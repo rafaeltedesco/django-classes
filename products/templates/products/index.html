@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% block content %}
+<h2>All Products</h2>
+
+<form action="{% url 'products:catalog' %}" method="GET">
+	Search:
+	<input type="text" placeholder="product to search..." name="query" />
+
+    <select name="category" id="">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"i" %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="sort">
+        <option value="" {% if not request.GET.sort %}selected{% endif %}>Default</option>
+        <option value="price_asc" {% if request.GET.sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if request.GET.sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+
+
+    </select>
+	<button type="submit">🔍</button>
+</form>
+<div class="products">
+	{% for product in products %}
+	<div class="product">
+		<p>{{ product.name }}</p>
+		{% if product.image %}
+		<img
+			src="{{ product.image.url }}"
+			alt="{{ product.name }}"
+			style="max-width: 150px"
+		/>
+		{% endif %}
+		<p>Price: {{ product.price }}</p>
+		<p>Category: {{product.category}}</p>
+		<a href="{% url 'products:detail' product.pk %}">View Details</a>
+	</div>
+	{% endfor %} {% endblock content %}
+</div>
